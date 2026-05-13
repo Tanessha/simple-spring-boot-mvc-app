@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<main class="page">
+    <section class="topbar">
+        <div>
+            <p class="eyebrow">Spring Boot MVC</p>
+            <h1>Task Manager</h1>
+        </div>
+        <a class="button primary" th:href="@{/tasks/new}">Add Task</a>
+    </section>
+
+    <p class="message" th:if="${message}" th:text="${message}"></p>
+
+    <section class="empty-state" th:if="${#lists.isEmpty(tasks)}">
+        <h2>No tasks yet</h2>
+        <p>Create your first task to start the workflow.</p>
+    </section>
+
+    <section class="task-list" th:unless="${#lists.isEmpty(tasks)}">
+        <article class="task-card" th:each="task : ${tasks}">
+            <div class="task-main">
+                <span class="status" th:classappend="${task.status.name().toLowerCase()}"
+                      th:text="${task.status.displayName}">Pending</span>
+                <h2 th:text="${task.title}">Task title</h2>
+                <p th:text="${task.description}">Task description</p>
+                <p class="due-date" th:if="${task.dueDate != null}">
+                    Due <span th:text="${#temporals.format(task.dueDate, 'dd MMM yyyy')}">20 May 2026</span>
+                </p>
+            </div>
+            <div class="actions">
+                <a class="button" th:href="@{/tasks/{id}(id=${task.id})}">View</a>
+                <a class="button" th:href="@{/tasks/{id}/edit(id=${task.id})}">Edit</a>
+                <form th:if="${task.status.name() != 'COMPLETED'}"
+                      th:action="@{/tasks/{id}/complete(id=${task.id})}" method="post">
+                    <button class="button success" type="submit">Complete</button>
+                </form>
+                <form th:action="@{/tasks/{id}/delete(id=${task.id})}" method="post">
+                    <button class="button danger" type="submit">Delete</button>
+                </form>
+            </div>
+        </article>
+    </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${pageTitle}">Task Form</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<main class="page narrow">
+    <section class="topbar">
+        <div>
+            <p class="eyebrow">Task Form</p>
+            <h1 th:text="${pageTitle}">Add Task</h1>
+        </div>
+        <a class="button" th:href="@{/tasks}">Back</a>
+    </section>
+
+    <form class="task-form" th:action="@{${formAction}}" th:object="${task}" method="post">
+        <label>
+            Title
+            <input type="text" th:field="*{title}" placeholder="Enter task title">
+            <span class="error" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></span>
+        </label>
+
+        <label>
+            Description
+            <textarea th:field="*{description}" rows="5" placeholder="Short description"></textarea>
+            <span class="error" th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></span>
+        </label>
+
+        <div class="field-row">
+            <label>
+                Status
+                <select th:field="*{status}">
+                    <option th:each="status : ${statuses}"
+                            th:value="${status}"
+                            th:text="${status.displayName}">Pending</option>
+                </select>
+                <span class="error" th:if="${#fields.hasErrors('status')}" th:errors="*{status}"></span>
+            </label>
+
+            <label>
+                Due Date
+                <input type="date" th:field="*{dueDate}">
+            </label>
+        </div>
+
+        <button class="button primary" type="submit">Save Task</button>
+    </form>
+</main>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${task.title}">Task Details</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<main class="page narrow">
+    <section class="topbar">
+        <div>
+            <p class="eyebrow">Task Details</p>
+            <h1 th:text="${task.title}">Task title</h1>
+        </div>
+        <a class="button" th:href="@{/tasks}">Back</a>
+    </section>
+
+    <p class="message" th:if="${message}" th:text="${message}"></p>
+
+    <section class="detail-panel">
+        <span class="status" th:classappend="${task.status.name().toLowerCase()}"
+              th:text="${task.status.displayName}">Pending</span>
+        <p th:text="${task.description}">Task description</p>
+        <p class="due-date" th:if="${task.dueDate != null}">
+            Due <span th:text="${#temporals.format(task.dueDate, 'dd MMM yyyy')}">20 May 2026</span>
+        </p>
+
+        <div class="actions detail-actions">
+            <a class="button" th:href="@{/tasks/{id}/edit(id=${task.id})}">Edit</a>
+            <form th:if="${task.status.name() != 'COMPLETED'}"
+                  th:action="@{/tasks/{id}/complete(id=${task.id})}" method="post">
+                <button class="button success" type="submit">Complete</button>
+            </form>
+            <form th:action="@{/tasks/{id}/delete(id=${task.id})}" method="post">
+                <button class="button danger" type="submit">Delete</button>
+            </form>
+        </div>
+    </section>
+</main>
+</body>
+</html>
